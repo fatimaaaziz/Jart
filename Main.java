@@ -1,12 +1,4 @@
-interface Displayable {
-    void display(int x, int y, Color color);
-    void save(String string);
-}
-
-interface Drawable {
-    void draw(Displayable displayable);
-    Color getColor();
-}
+import java.awt.Color;
 
 public class Main {
     public static void main(String[] args) {
