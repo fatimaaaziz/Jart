@@ -21,7 +21,7 @@ public class Image implements Displayable {
         // Fill with white background
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
-                bufferedImage.setRGB(x, y, Color.WHITE.getRGB());
+                bufferedImage.setRGB(x, y, Color.BLACK.getRGB());
             }
         }
     }
