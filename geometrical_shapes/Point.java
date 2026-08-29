@@ -21,7 +21,7 @@ public class Point implements Drawable {
         int y1 = random.nextInt(height + 1);
         return new Point(x1, y1);
     }
-
+@Override 
     public void draw(Displayable displayable) {
         displayable.display(this.x, this.y, randomColor());
 
@@ -35,15 +35,14 @@ public class Point implements Drawable {
     }
 
     ;
-
- 
+@Override 
      public Color getColor() {
 
         return this.color;
 
     }
 
-    public Color randomColor() {
+    private Color randomColor() {
         Random random = new Random();
         return new Color(random.nextInt(256), random.nextInt(256), random.nextInt(256));
     }

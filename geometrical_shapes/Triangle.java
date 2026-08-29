@@ -31,7 +31,7 @@ public class Triangle implements Drawable {
 
     }
 
-    public Color randomColor() {
+    private Color randomColor() {
         Random random = new Random();
         return new Color(random.nextInt(256), random.nextInt(256), random.nextInt(256));
     }
