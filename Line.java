@@ -1,0 +1,52 @@
+import java.awt.Color;
+import java.util.Random;
+
+public class Line implements Drawable {
+    Point p1;
+    Point p2;
+
+    Line(Point p1, Point p2) {
+        this.p1 = p1;
+        this.p2 = p2;
+    }
+
+    public void draw(Displayable displayable) {
+        Color c = getColor();
+        int dx = Math.abs(this.p1.x - this.p2.x);
+        int dy = Math.abs(this.p1.y - this.p2.y);
+
+        int sx = this.p1.x < this.p2.x ? 1 : -1;
+        int sy = this.p1.y < this.p2.y ? 1 : -1;
+
+        int err = dx - dy;
+
+        while (true) {
+
+            p1.draw(displayable, c);
+
+            // We reached the destination
+            if (this.p1.x == this.p2.x && this.p1.y == this.p2.y) {
+                break;
+            }
+
+            int e2 = 2 * err;
+
+            if (e2 > -dy) {
+                err -= dy;
+                this.p1.x += sx;
+            }
+
+            if (e2 < dx) {
+                err += dx;
+                this.p1.y += sy;
+            }
+        }
+
+    };
+
+    public Color getColor() {
+        Random random = new Random();
+        return new Color(random.nextInt(257), random.nextInt(257), random.nextInt(257));
+    };
+
+}
