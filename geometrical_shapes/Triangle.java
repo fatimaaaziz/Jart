@@ -1,7 +1,10 @@
 package geometrical_shapes;
+
 import java.awt.Color;
+import java.util.Random;
 
 public class Triangle implements Drawable {
+
     private Point a;
     private Point b;
     private Point c;
@@ -11,7 +14,7 @@ public class Triangle implements Drawable {
         this.a = a;
         this.b = b;
         this.c = c;
-        this.color = Color.GREEN;
+        this.color = randomColor();
     }
 
     public Triangle(Point a, Point b, Point c, Color color) {
@@ -23,25 +26,22 @@ public class Triangle implements Drawable {
 
     @Override
     public Color getColor() {
-        return color;
+
+        return this.color;
+
     }
 
-    private static Point at(int x, int y) {
-        Point p = new Point(0, 0);
-        p.x = x;
-        p.y = y;
-        return p;
+    public Color randomColor() {
+        Random random = new Random();
+        return new Color(random.nextInt(256), random.nextInt(256), random.nextInt(256));
     }
 
     @Override
     public void draw(Displayable displayable) {
-        new Line(at(a.x, a.y), at(b.x, b.y)).draw(displayable);
-        new Line(at(b.x, b.y), at(c.x, c.y)).draw(displayable);
-        new Line(at(c.x, c.y), at(a.x, a.y)).draw(displayable);
+        new Line(a, b).draw(displayable, color);
+        new Line(b, c).draw(displayable, color);
+        new Line(a, c).draw(displayable, color);
+
     }
 
-    @Override
-    public String toString() {
-        return "Triangle(" + a + ", " + b + ", " + c + ")";
-    }
 }

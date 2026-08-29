@@ -1,8 +1,10 @@
 package geometrical_shapes;
-import java.awt.Color;
 
+import java.awt.Color;
+import java.util.Random;
 
 public class Rectangle implements Drawable {
+
     private Point topLeft;
     private Point bottomRight;
     private Color color;
@@ -10,7 +12,7 @@ public class Rectangle implements Drawable {
     public Rectangle(Point topLeft, Point bottomRight) {
         this.topLeft = topLeft;
         this.bottomRight = bottomRight;
-        this.color = Color.YELLOW;
+        this.color = randomColor();
     }
 
     public Rectangle(Point topLeft, Point bottomRight, Color color) {
@@ -21,29 +23,26 @@ public class Rectangle implements Drawable {
 
     @Override
     public Color getColor() {
-        return color;
+
+        return this.color;
+
     }
 
-    private static Point at(int x, int y) {
-        Point p = new Point(0, 0);
-        p.x = x;
-        p.y = y;
-        return p;
+    public Color randomColor() {
+        Random random = new Random();
+        return new Color(random.nextInt(256), random.nextInt(256), random.nextInt(256));
     }
+
 
     @Override
     public void draw(Displayable displayable) {
-        Point topRight = at(bottomRight.x, topLeft.y);
-        Point bottomLeft = at(topLeft.x, bottomRight.y);
+        Point topRight = new Point(bottomRight.x, topLeft.y);
+        Point bottomLeft = new Point(topLeft.x, bottomRight.y);
 
-        new Line(at(topLeft.x, topLeft.y), at(topRight.x, topRight.y)).draw(displayable);
-        new Line(at(topRight.x, topRight.y), at(bottomRight.x, bottomRight.y)).draw(displayable);
-        new Line(at(bottomRight.x, bottomRight.y), at(bottomLeft.x, bottomLeft.y)).draw(displayable);
-        new Line(at(bottomLeft.x, bottomLeft.y), at(topLeft.x, topLeft.y)).draw(displayable);
+        new Line(topLeft, topRight).draw(displayable, color);
+        new Line(topRight, bottomRight).draw(displayable, color);
+        new Line(bottomRight, bottomLeft).draw(displayable, color);
+        new Line(bottomLeft, topLeft).draw(displayable, color);
     }
 
-    @Override
-    public String toString() {
-        return "Rectangle(" + topLeft + ", " + bottomRight + ")";
-    }
 }
