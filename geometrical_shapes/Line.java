@@ -1,5 +1,6 @@
+package geometrical_shapes;
 import java.awt.Color;
-import java.util.Random;
+//import java.util.Random;
 
 public class Line implements Drawable {
     Point p1;
@@ -45,8 +46,8 @@ public class Line implements Drawable {
     };
 
     public Color getColor() {
-        Random random = new Random();
-        return new Color(random.nextInt(256), random.nextInt(256), random.nextInt(256));
+        //Random random = new Random();
+        return new Color(255, 255, 255);
     };
 
 }

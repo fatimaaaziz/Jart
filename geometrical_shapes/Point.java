@@ -1,3 +1,4 @@
+package geometrical_shapes;
 import java.util.Random;
 import java.awt.Color;
 

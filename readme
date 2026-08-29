@@ -1,0 +1,20 @@
+# Geometrical Shapes
+A small Java project that draws basic geometric shapes into a PNG image.
+It uses a simple `Drawable` and `Displayable` design.
+The main entry point is `geometrical_shapes.Main`.
+Included shapes:
+- `Point`
+- `Line`
+- `Rectangle`
+- `Triangle`
+
+The sample program creates a 1000x1000 canvas.
+It draws a rectangle, triangle, line, and point.
+
+Build the project with:
+`javac geometrical_shapes/*.java`
+
+Run it with:
+`java geometrical_shapes.Main`
+
+The output is saved as `image.png`.
