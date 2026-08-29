@@ -16,14 +16,9 @@ public class Image implements Displayable {
     private int height;
     private BufferedImage bufferedImage;
 
-    public Image(int width, int height) {
-        if (width <= 0 || height <= 0) {
-            this.width = 1;
-            this.height = 1;
-        } else {
+    public Image(int width, int height) { 
             this.width = width;
             this.height = height;
-        }
 
         this.bufferedImage = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
 
