@@ -2,7 +2,8 @@ package geometrical_shapes;
 
 public class Main {
     public static void main(String[] args) {
-        Image image = new Image(1000, 1000);
+       
+        Image image = new Image(-100, 0);
         Rectangle rectangle = new Rectangle(new Point(100, 100), new Point(700, 800));
         rectangle.draw(image);
         Triangle triangle = new Triangle(new Point(500, 500), new Point(300, 700), new Point(600, 900));

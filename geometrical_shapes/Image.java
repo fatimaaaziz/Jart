@@ -1,4 +1,5 @@
 package geometrical_shapes;
+
 import java.awt.Color;
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -6,17 +7,24 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 
 /**
- * Represents a drawable image surface that implements Displayable.
- * Pixels can be drawn onto it, and the result can be saved to a PNG file.
+ * Represents a drawable image surface that implements Displayable. Pixels can
+ * be drawn onto it, and the result can be saved to a PNG file.
  */
 public class Image implements Displayable {
+
     private int width;
     private int height;
     private BufferedImage bufferedImage;
 
     public Image(int width, int height) {
-        this.width = width;
-        this.height = height;
+        if (width <= 0 || height <= 0) {
+            this.width = 1;
+            this.height = 1;
+        } else {
+            this.width = width;
+            this.height = height;
+        }
+
         this.bufferedImage = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
 
         // Fill with white background
