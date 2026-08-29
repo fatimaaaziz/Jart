@@ -46,7 +46,7 @@ public class Line implements Drawable {
 
     public Color getColor() {
         Random random = new Random();
-        return new Color(random.nextInt(257), random.nextInt(257), random.nextInt(257));
+        return new Color(random.nextInt(256), random.nextInt(256), random.nextInt(256));
     };
 
 }
