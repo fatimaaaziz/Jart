@@ -7,9 +7,10 @@ Included shapes:
 - `Line`
 - `Rectangle`
 - `Triangle`
+- `Circle`
 
 The sample program creates a 1000x1000 canvas.
-It draws a rectangle, triangle, line, and point.
+It draws a rectangle, a triangle, and 50 random circles.
 
 Build the project with:
 `javac geometrical_shapes/*.java`
